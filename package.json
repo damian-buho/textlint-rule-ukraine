@@ -72,7 +72,7 @@
     "eslint-plugin-tsdoc": "0.5.4",
     "eslint-plugin-unicorn": "80.0.0",
     "globals": "17.15.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "textlint": "16.1.4",
     "textlint-tester": "16.1.4",
     "typescript": "6.0.3",
