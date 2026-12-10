@@ -60,7 +60,7 @@
     "@textlint/ast-node-types": "16.1.4",
     "@textlint/types": "16.1.4",
     "@types/eslint": "9.6.1",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "audit-ci": "7.1.1",
