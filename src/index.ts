@@ -131,8 +131,7 @@ const reporter: TextlintRuleModule<Options> = (context, options = {}) => {
 
   const checkText = (node: TxtNode, text: string, offset = 0) => {
     matcher.pattern.lastIndex = 0;
-    let m: RegExpExecArray | null;
-    while ((m = matcher.pattern.exec(text)) !== null) {
+    for (let m = matcher.pattern.exec(text); m !== null; m = matcher.pattern.exec(text)) {
       const wrong = m[0];
       const entry = matcher.byLowerWrong.get(wrong.toLowerCase());
       // Stryker disable next-line ConditionalExpression

@@ -6,6 +6,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { preserveCase } from "../src/case-preserve.js";
 
+const PRECOMPOSED_E_ACUTE = "\u{00E9}"; // U+00E9, precomposed é
+const COMBINING_ACUTE = "\u{0301}"; // U+0301, combining acute
+
 // Helper: assert that preserveCase matches the replacement without any
 // modification (the "mixed / unrecognised" fallback path).
 const assertUnchanged = (matched: string) => {
@@ -112,9 +115,9 @@ describe("preserveCase — Cyrillic", () => {
 describe("preserveCase — Unicode normalization", () => {
   it("precomposed é vs decomposed e+combining", () => {
     // U+00E9 (precomposed é) — all lowercase
-    assert.equal(preserveCase("\u{00E9}", "Bakhmut"), "bakhmut");
+    assert.equal(preserveCase(PRECOMPOSED_E_ACUTE, "Bakhmut"), "bakhmut");
     // U+0045 U+0301 (decomposed E + combining acute) — all uppercase
-    assert.equal(preserveCase("E\u{0301}", "Bakhmut"), "BAKHMUT");
+    assert.equal(preserveCase(`E${COMBINING_ACUTE}`, "Bakhmut"), "BAKHMUT");
   });
 
   it("NFC title-case works", () => {
