@@ -76,7 +76,7 @@
     "textlint": "16.2.1",
     "textlint-tester": "16.2.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   },
   "bugs": {
     "url": "https://github.com/damian-buho/textlint-rule-ukraine/issues"
